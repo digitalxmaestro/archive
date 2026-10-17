@@ -434,30 +434,6 @@ body.at-foot .hud{opacity:0;visibility:hidden}
 /* one shared left and right rail across the whole page */
 .manifesto,.credits{max-width:none;width:calc(100% - 2 * var(--pad))}
 
-/* ---------- entrance: Nigeria opens along the Niger and Benue ---------- */
-.intro{display:none;position:fixed;inset:0;z-index:300;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:background .7s ease .45s}
-.has-intro .intro{display:flex}
-html.has-intro{overflow:hidden}
-.intro.open{background:transparent}
-.intro-map{width:min(78vw,520px);height:auto;overflow:visible}
-.im-g{transform-box:view-box;transform-origin:50% 50%;transition:transform 1.3s cubic-bezier(.7,0,.2,1),opacity .6s ease .7s}
-.im-p{fill:var(--bg2);fill-opacity:0;stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:transform 1.3s cubic-bezier(.7,0,.2,1),stroke-width .25s,filter .25s}
-.intro.draw .im-p{animation:imDraw .9s ease forwards,imFill .5s ease .75s forwards}
-.intro.crack .im-p{stroke-width:3.6;filter:drop-shadow(0 0 7px var(--accent))}
-.intro.crack .intro-map{animation:imShake .3s linear}
-.intro.open .im-g{transform:scale(2.5);opacity:0}
-.intro.open .im-n{transform:translateY(-150px)}
-.intro.open .im-sw{transform:translate(-190px,100px)}
-.intro.open .im-se{transform:translate(190px,100px)}
-.intro-cap,.intro-skip{transition:opacity .4s}
-.intro.open .intro-cap,.intro.open .intro-skip{opacity:0}
-.intro-cap{color:var(--dim);letter-spacing:.14em}
-.intro-skip{position:absolute;top:18px;right:var(--pad);padding:10px 16px;border:1px solid var(--line);border-radius:999px;color:var(--dim);cursor:pointer}
-.intro-skip:hover{color:var(--ink);border-color:var(--ink)}
-.intro.fast,.intro.fast *{transition-duration:.3s!important;transition-delay:0s!important}
-@keyframes imDraw{to{stroke-dashoffset:0}}
-@keyframes imFill{to{fill-opacity:1}}
-@keyframes imShake{0%,100%{transform:translate(0)}25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,-1px)}}
 
 /* ---------- one content rail: aligned, never stretched ---------- */
 :root{--rail:1440px}

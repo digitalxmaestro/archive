@@ -13,7 +13,34 @@
 <script>try{var d=document.documentElement,t=localStorage.getItem("archive-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(!sessionStorage.getItem("archive-intro")&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&!location.hash){d.classList.add("has-intro");setTimeout(function(){d.classList.remove("has-intro")},7000)}}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101214'/%3E%3Cpath d='M8 24 16 7l8 17h-4l-4-9-4 9z' fill='%232fbf71'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=8">
+<style>
+/* ---------- entrance: Nigeria opens along the Niger and Benue ---------- */
+.intro{display:none;position:fixed;inset:0;z-index:300;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:background .7s ease .45s}
+.has-intro .intro{display:flex}
+html.has-intro{overflow:hidden}
+.intro.open{background:transparent}
+.intro-map{width:min(78vw,520px);height:auto;overflow:visible}
+.im-g{transform-box:view-box;transform-origin:50% 50%;transition:transform 1.3s cubic-bezier(.7,0,.2,1),opacity .6s ease .7s}
+.im-p{fill:var(--bg2);fill-opacity:0;stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:transform 1.3s cubic-bezier(.7,0,.2,1),stroke-width .25s,filter .25s}
+.intro.draw .im-p{animation:imDraw .9s ease forwards,imFill .5s ease .75s forwards}
+.intro.crack .im-p{stroke-width:3.6;filter:drop-shadow(0 0 7px var(--accent))}
+.intro.crack .intro-map{animation:imShake .3s linear}
+.intro.open .im-g{transform:scale(2.5);opacity:0}
+.intro.open .im-n{transform:translateY(-150px)}
+.intro.open .im-sw{transform:translate(-190px,100px)}
+.intro.open .im-se{transform:translate(190px,100px)}
+.intro-cap,.intro-skip{transition:opacity .4s}
+.intro.open .intro-cap,.intro.open .intro-skip{opacity:0}
+.intro-cap{color:var(--dim);letter-spacing:.14em}
+.intro-skip{position:absolute;top:18px;right:var(--pad);padding:10px 16px;border:1px solid var(--line);border-radius:999px;color:var(--dim);cursor:pointer}
+.intro-skip:hover{color:var(--ink);border-color:var(--ink)}
+.intro.fast,.intro.fast *{transition-duration:.3s!important;transition-delay:0s!important}
+@keyframes imDraw{to{stroke-dashoffset:0}}
+@keyframes imFill{to{fill-opacity:1}}
+@keyframes imShake{0%,100%{transform:translate(0)}25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,-1px)}}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23101214%27/%3E%3Cpath d=%27M7 25 16 6l9 19h-4l-5-11-5 11z%27 fill=%27%232fbf71%27/%3E%3C/svg%3E">
 </head>
 <body>
 <div class="intro" id="intro" role="region" aria-label="ARCHIVE is opening">
@@ -149,7 +176,7 @@
 <noscript><p style="padding:2rem">ARCHIVE needs JavaScript to show the collection.</p></noscript>
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
-<script src="js/data.js"></script>
-<script src="js/app.js"></script>
+<script src="js/data.js?v=8"></script>
+<script src="js/app.js?v=8"></script>
 </body>
 </html>
