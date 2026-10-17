@@ -288,6 +288,45 @@
     new IntersectionObserver(function (es) { document.body.classList.toggle("at-foot", es[0].isIntersecting); }).observe(footEl);
   }
 
+  /* ---------- footer wordmark fills the page width ---------- */
+  var fw = document.querySelector(".foot-word");
+  function fitFoot() {
+    if (!fw || !fw.firstElementChild) return;
+    fw.style.fontSize = "100px";
+    var w = fw.firstElementChild.getBoundingClientRect().width, av = fw.clientWidth;
+    if (w > 0 && av > 0) fw.style.fontSize = Math.min(av / w * 100, 600) + "px";
+  }
+  fitFoot();
+  window.addEventListener("resize", fitFoot);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFoot);
+
+  /* ---------- entrance ---------- */
+  var intro = document.getElementById("intro"), timers = [];
+  function later(f, ms) { timers.push(setTimeout(f, ms)); }
+  function endIntro() {
+    if (!intro || !intro.parentNode) return;
+    document.documentElement.classList.remove("has-intro");
+    try { sessionStorage.setItem("archive-intro", "1"); } catch (e) {}
+    intro.parentNode.removeChild(intro);
+  }
+  if (intro) {
+    if (!document.documentElement.classList.contains("has-intro")) {
+      intro.parentNode.removeChild(intro);
+    } else {
+      requestAnimationFrame(function () { intro.classList.add("draw"); });
+      later(function () { intro.classList.add("crack"); }, 1250);
+      later(function () { intro.classList.add("open"); }, 1600);
+      later(endIntro, 3000);
+      var skip = function () {
+        timers.forEach(clearTimeout);
+        intro.classList.add("fast", "open");
+        later(endIntro, 450);
+      };
+      document.getElementById("introSkip").addEventListener("click", skip);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") skip(); });
+    }
+  }
+
   /* ---------- theme toggle ---------- */
   var root = document.documentElement, tb = document.getElementById("themeBtn"), tmeta = document.querySelector('meta[name="theme-color"]');
   function applyTheme(t, save) {

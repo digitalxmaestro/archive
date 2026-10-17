@@ -385,14 +385,15 @@ main,.foot{position:relative;z-index:1}
 
 /* ---------- footer ---------- */
 .foot{display:block;--bg:#0b0d0e;--ink:#ece6d8;--dim:rgba(236,230,216,.62);--line:rgba(236,230,216,.2);--accent:#2fbf71;background:var(--bg);color:var(--ink);border:0;margin-top:10px;padding:clamp(40px,6vw,80px) var(--pad) 0;overflow:hidden}
-.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:clamp(24px,4vw,64px);max-width:1400px;margin:0 auto;padding-bottom:clamp(32px,5vw,64px)}
+.foot-grid{display:grid;grid-template-columns:1fr auto auto;column-gap:clamp(40px,8vw,140px);row-gap:24px;align-items:start;padding-bottom:clamp(32px,5vw,64px)}
 .foot-tag{font-family:"Instrument Serif",serif;font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1.15;max-width:24ch}
 .foot-col{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .foot-col h3{font-weight:400;color:var(--dim);margin-bottom:6px}
 .foot-col a{text-decoration:none;font-size:1rem;transition:color .25s}
 .foot-col a:hover{color:var(--accent)}
-.foot-word{font-weight:900;font-stretch:62%;font-size:clamp(4rem,19vw,22rem);line-height:.78;letter-spacing:-.01em;text-align:center;color:transparent;-webkit-text-stroke:1.5px var(--ink);border-top:1px solid var(--line);padding-top:clamp(20px,3vw,44px);user-select:none}
-.foot-base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:18px 0 22px;border-top:1px solid var(--line);margin-top:clamp(16px,2.4vw,32px);color:var(--dim)}
+.foot-word{font-weight:900;font-stretch:125%;font-size:19vw;line-height:.78;letter-spacing:-.01em;white-space:nowrap;text-align:center;color:transparent;-webkit-text-stroke:2px var(--ink);border-top:1px solid var(--line);padding-top:clamp(20px,3vw,44px);user-select:none}
+.foot-word span{display:inline-block}
+.foot-base{padding-bottom:clamp(22px,5vw,64px)!important;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:18px 0 22px;border-top:1px solid var(--line);margin-top:clamp(16px,2.4vw,32px);color:var(--dim)}
 @media (max-width:800px){
   .foot-grid{grid-template-columns:1fr 1fr}
   .foot-tag{grid-column:1 / -1;max-width:28ch}
@@ -429,3 +430,38 @@ body.at-foot .hud{opacity:0;visibility:hidden}
 @media (max-width:800px){.d-meta{max-width:none}.d-head p{max-width:none}}
 
 .closing{background:transparent;border:0}
+
+/* one shared left and right rail across the whole page */
+.manifesto,.credits{max-width:none;width:calc(100% - 2 * var(--pad))}
+
+/* ---------- entrance: Nigeria opens along the Niger and Benue ---------- */
+.intro{display:none;position:fixed;inset:0;z-index:300;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:background .7s ease .45s}
+.has-intro .intro{display:flex}
+html.has-intro{overflow:hidden}
+.intro.open{background:transparent}
+.intro-map{width:min(78vw,520px);height:auto;overflow:visible}
+.im-g{transform-box:view-box;transform-origin:50% 50%;transition:transform 1.3s cubic-bezier(.7,0,.2,1),opacity .6s ease .7s}
+.im-p{fill:var(--bg2);fill-opacity:0;stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:transform 1.3s cubic-bezier(.7,0,.2,1),stroke-width .25s,filter .25s}
+.intro.draw .im-p{animation:imDraw .9s ease forwards,imFill .5s ease .75s forwards}
+.intro.crack .im-p{stroke-width:3.6;filter:drop-shadow(0 0 7px var(--accent))}
+.intro.crack .intro-map{animation:imShake .3s linear}
+.intro.open .im-g{transform:scale(2.5);opacity:0}
+.intro.open .im-n{transform:translateY(-150px)}
+.intro.open .im-sw{transform:translate(-190px,100px)}
+.intro.open .im-se{transform:translate(190px,100px)}
+.intro-cap,.intro-skip{transition:opacity .4s}
+.intro.open .intro-cap,.intro.open .intro-skip{opacity:0}
+.intro-cap{color:var(--dim);letter-spacing:.14em}
+.intro-skip{position:absolute;top:18px;right:var(--pad);padding:10px 16px;border:1px solid var(--line);border-radius:999px;color:var(--dim);cursor:pointer}
+.intro-skip:hover{color:var(--ink);border-color:var(--ink)}
+.intro.fast,.intro.fast *{transition-duration:.3s!important;transition-delay:0s!important}
+@keyframes imDraw{to{stroke-dashoffset:0}}
+@keyframes imFill{to{fill-opacity:1}}
+@keyframes imShake{0%,100%{transform:translate(0)}25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,-1px)}}
+
+/* ---------- one content rail: aligned, never stretched ---------- */
+:root{--rail:1440px}
+.top,.foot{padding-left:max(var(--pad),calc((100% - var(--rail)) / 2));padding-right:max(var(--pad),calc((100% - var(--rail)) / 2))}
+.manifesto,.credits,.drawer{width:min(var(--rail),calc(100% - 2 * var(--pad)));max-width:none;margin-left:auto;margin-right:auto}
+.manifesto h2,.credits h2{max-width:1100px}
+@media (max-width:800px){.drawer{width:calc(100% - 20px)}}
