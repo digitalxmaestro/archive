@@ -65,7 +65,7 @@
     sec.setAttribute("aria-labelledby", d.id + "H");
     sec.innerHTML =
       '<span class="ghost" aria-hidden="true">0' + (di + 1) + '</span>' +
-      '<div class="d-head"><span class="mono d-no">Drawer 0' + (di + 1) + '</span>' +
+      '<div class="d-head"><span class="d-num" aria-hidden="true">0' + (di + 1) + '</span>' +
       '<h2 id="' + d.id + 'H">' + d.name + "</h2><p>" + esc(d.line) + '</p>' +
       '<span class="mono d-meta">' + list.length + " objects<br>" + span + "</span></div>";
     var album = el("div", "album");
@@ -282,6 +282,29 @@
     t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true });
   });
 
+  /* ---------- room counter steps aside at the footer ---------- */
+  var footEl = document.querySelector(".foot");
+  if (footEl && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { document.body.classList.toggle("at-foot", es[0].isIntersecting); }).observe(footEl);
+  }
+
+  /* ---------- theme toggle ---------- */
+  var root = document.documentElement, tb = document.getElementById("themeBtn"), tmeta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(t, save) {
+    root.setAttribute("data-theme", t);
+    if (tmeta) tmeta.setAttribute("content", t === "light" ? "#eef0f2" : "#101214");
+    if (tb) {
+      tb.setAttribute("aria-pressed", t === "light" ? "true" : "false");
+      tb.setAttribute("aria-label", t === "light" ? "Switch to dark theme" : "Switch to light theme");
+    }
+    if (save) { try { localStorage.setItem("archive-theme", t); } catch (e) {} }
+  }
+  applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark", false);
+  if (tb) tb.addEventListener("click", function () {
+    applyTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light", true);
+    if (reduce && typeof draw === "function") draw(0);
+  });
+
   /* ---------- share ---------- */
   var sb = document.getElementById("shareBtn");
   if (sb) sb.addEventListener("click", function () {
@@ -453,11 +476,12 @@
     var off = window.scrollY / (VH * 2.4) + (reduce ? 0 : ts * 0.000018);
     cx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cx.clearRect(0, 0, VW, VH);
+    var light = document.documentElement.getAttribute("data-theme") === "light";
     var cxm = VW / 2, cym = VH / 2, i;
     var maxR = Math.hypot(VW, VH) / 2;
     for (i = 0; i < dust.length; i++) {
       var d0 = dust[i], uu = (((d0.u0 + off * d0.sp) % 1) + 1) % 1, r = Math.pow(uu, 1.9) * maxR;
-      cx.fillStyle = (d0.g ? "rgba(47,191,113," : "rgba(236,230,216,") + (Math.sin(Math.PI * uu) * 0.55).toFixed(3) + ")";
+      cx.fillStyle = (d0.g ? (light ? "rgba(11,122,67," : "rgba(47,191,113,") : (light ? "rgba(20,23,26," : "rgba(236,230,216,")) + (Math.sin(Math.PI * uu) * 0.55).toFixed(3) + ")";
       cx.beginPath(); cx.arc(cxm + Math.cos(d0.a) * r, cym + Math.sin(d0.a) * r, d0.sz * (0.4 + uu * 1.8), 0, 6.2832); cx.fill();
     }
   }
