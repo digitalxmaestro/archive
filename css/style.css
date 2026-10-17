@@ -441,3 +441,6 @@ body.at-foot .hud{opacity:0;visibility:hidden}
 .manifesto,.credits,.drawer{width:min(var(--rail),calc(100% - 2 * var(--pad)));max-width:none;margin-left:auto;margin-right:auto}
 .manifesto h2,.credits h2{max-width:1100px}
 @media (max-width:800px){.drawer{width:calc(100% - 20px)}}
+
+.foot-by{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line);transition:color .25s,text-decoration-color .25s}
+.foot-by:hover{color:var(--accent);text-decoration-color:var(--accent)}
