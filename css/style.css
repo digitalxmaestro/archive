@@ -360,7 +360,7 @@ main,.foot{position:relative;z-index:1}
 #fashion{--panel:var(--s-fashion);--panel-in:var(--s-fashion-in)}
 #design{--panel:var(--s-design);--panel-in:var(--s-design-in)}
 .credits{--panel:var(--s-cred);--panel-in:var(--s-cred-in)}
-.closing{--panel:#2fbf71;--bg:#2fbf71;--ink:#08130d;--dim:rgba(8,19,13,.74);--line:rgba(8,19,13,.34);--accent:#08130d}
+.closing{--panel:transparent}
 
 .manifesto,.credits,.closing,.drawer{background:var(--panel,var(--bg2));border:0;border-radius:0}
 .manifesto,.credits,.closing{margin-top:10px;margin-bottom:10px}
@@ -427,3 +427,5 @@ main,.foot{position:relative;z-index:1}
 .hud{transition:opacity .3s}
 body.at-foot .hud{opacity:0;visibility:hidden}
 @media (max-width:800px){.d-meta{max-width:none}.d-head p{max-width:none}}
+
+.closing{background:transparent;border:0}
