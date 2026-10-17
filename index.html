@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARCHIVE — Nigeria's creative history</title>
+<meta name="description" content="Photography, music, fashion and design from Nigeria, from Benin brass to Lagos today. Every object named, dated and credited.">
+<meta property="og:title" content="ARCHIVE — Nigeria's creative history">
+<meta property="og:description" content="Nigeria's creative history on one wall, from Benin brass to Lagos today. Every object named, dated and credited.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#101214">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101214'/%3E%3Cpath d='M8 24 16 7l8 17h-4l-4-9-4 9z' fill='%232fbf71'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#photography">Skip to the collection</a>
+<canvas id="tunnel" aria-hidden="true"></canvas>
+<div class="hud mono" aria-hidden="true"><span id="hudRoom">Entrance</span><i><b id="hudBar"></b></i></div>
+
+<header class="top" id="top">
+  <a class="logo" href="#top" aria-label="ARCHIVE, back to top">ARCHIVE</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#photography">Photography</a>
+    <a href="#music">Music</a>
+    <a href="#fashion">Fashion</a>
+    <a href="#design">Design</a>
+    <a href="#credits">Credits</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="stage" id="stage">
+      <p class="hero-note mono">A digital museum of Nigeria's creative history</p>
+      <div class="wall" id="wall" aria-label="A wall of objects from the collection"></div>
+      <h1 class="wordmark" id="wordmark" aria-label="ARCHIVE"><span>ARCHIVE</span></h1>
+      <p class="claim" id="claim">Make the past <em>impossible</em> to ignore.</p>
+      <p class="cue mono" id="cue">Scroll <span aria-hidden="true">↓</span></p>
+    </div>
+  </section>
+
+  <section class="manifesto" aria-labelledby="mTitle">
+    <p class="mono kicker">Before you walk in</p>
+    <h2 id="mTitle">Nigeria did not wait to be remembered. It made the pictures, the sounds, the cloth and the metal, and kept going.</h2>
+    <p class="lede">Four drawers hold what survived. Open one, pick an object, read its label. Every object has a title, a year and a credit, and where the maker is unknown, the label says so.</p>
+    <p class="lede">Much of it sits in museums abroad, in family albums, in memory. That is how a past gets ignored: quietly. Here it sits on one wall, with names on it, and it runs unbroken from Benin brass to Lagos today.</p>
+    <ol class="eras" id="eras" aria-label="How the collection is dated">
+      <li><span class="mono">Roots</span><b id="nRoots">0</b><em>Before 1890</em></li>
+      <li><span class="mono">Modern</span><b id="nArchive">0</b><em>1890 to 1999</em></li>
+      <li><span class="mono">Now</span><b id="nNow">0</b><em>2000 onward</em></li>
+    </ol>
+    <p class="mono tl-label">Every object, in time order. Click a dot.</p>
+    <ol class="timeline" id="timeline" aria-label="Timeline of objects"></ol>
+  </section>
+
+  <div class="collection">
+  <div id="drawers"></div>
+  </div>
+
+  <section class="closing" aria-labelledby="cTitle">
+    <h2 id="cTitle">The makers never stopped.<br><em>We just stopped looking.</em></h2>
+    <p class="lede">Know a photograph, a song, a cloth or a mark that belongs on this wall? Pass ARCHIVE on and say what is missing.</p>
+    <div class="closing-actions">
+      <button class="again" id="shareBtn" type="button" aria-live="polite">Share ARCHIVE</button>
+      <a class="again" href="#top">Back to the wall <span aria-hidden="true">↑</span></a>
+    </div>
+  </section>
+
+  <section class="credits" id="credits" aria-labelledby="crTitle">
+    <p class="mono kicker">Credits</p>
+    <h2 id="crTitle">Every image, named.</h2>
+    <p class="lede">Every image is credited to its maker, with its licence, and resized for the web. Public-domain items need no credit but are credited anyway. Work still under copyright is not shown.</p>
+    <p class="lede">ARCHIVE is a fictional museum, built as a design competition entry in 2026.</p>
+    <div class="credits-grid">
+      <ul class="credit-list" id="creditList"></ul>
+      <div class="stack-col">
+        <div class="stack-wrap"><div class="stack" id="stack"></div></div>
+        <figure class="pop" id="pop" hidden></figure>
+        <p class="mono stack-hint">Click a page in the stack, or a name in the list, to pull it out.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="mono">ARCHIVE · a fictional digital museum</span>
+  <span class="mono">Photography · Music · Fashion · Design</span>
+</footer>
+
+<dialog id="label" aria-labelledby="lTitle">
+  <div class="l-media" id="lMedia"></div>
+  <div class="l-card">
+    <button class="l-close" id="lClose" aria-label="Close">Close ✕</button>
+    <p class="mono l-no" id="lNo"></p>
+    <p class="mono l-count" id="lCount"></p>
+    <h3 id="lTitle"></h3>
+    <dl class="l-meta">
+      <div><dt>Year</dt><dd id="lYear"></dd></div>
+      <div id="lPlaceRow"><dt>Place</dt><dd id="lPlace"></dd></div>
+      <div><dt>Era</dt><dd id="lEra"></dd></div>
+    </dl>
+    <p class="l-text" id="lText"></p>
+    <div class="l-tags" id="lTags"></div>
+    <p class="l-credit mono" id="lCredit"></p>
+    <p class="mono l-key">← → to browse · Esc to close</p>
+    <div class="l-nav">
+      <button id="lPrev" aria-label="Previous object">← Prev</button>
+      <button id="lNext" aria-label="Next object">Next →</button>
+    </div>
+  </div>
+</dialog>
+
+<noscript><p style="padding:2rem">ARCHIVE needs JavaScript to show the collection.</p></noscript>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
