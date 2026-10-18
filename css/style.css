@@ -451,7 +451,7 @@ body.at-foot .hud{opacity:0;visibility:hidden}
 .foot{--dim:rgba(236,230,216,.76)}
 .c-cap{--dim:rgba(236,230,216,.88)}
 .mono{font-size:.78rem}
-.top nav a{font-size:.78rem}
+@media (min-width:801px){.top nav a{font-size:.78rem}}
 .timeline span{font-size:.7rem}
 .c-pl{font-size:.72rem}
 .l-key{font-size:.72rem}
