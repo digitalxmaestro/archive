@@ -444,3 +444,20 @@ body.at-foot .hud{opacity:0;visibility:hidden}
 
 .foot-by{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line);transition:color .25s,text-decoration-color .25s}
 .foot-by:hover{color:var(--accent);text-decoration-color:var(--accent)}
+
+/* ---------- readable secondary text ---------- */
+:root{--dim:rgba(236,230,216,.82)}
+:root[data-theme="light"]{--dim:rgba(20,23,26,.8)}
+.foot{--dim:rgba(236,230,216,.76)}
+.c-cap{--dim:rgba(236,230,216,.88)}
+.mono{font-size:.78rem}
+.top nav a{font-size:.78rem}
+.timeline span{font-size:.7rem}
+.c-pl{font-size:.72rem}
+.l-key{font-size:.72rem}
+.l-meta dt{font-size:.7rem}
+.fb span{font-size:.68rem}
+.l-credit{font-size:.78rem}
+.l-tags span{font-size:.72rem}
+.cr-row small{font-size:.86rem}
+@media (max-width:800px){.hero-note{font-size:.72rem}}
